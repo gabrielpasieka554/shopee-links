@@ -8,7 +8,7 @@
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #0f172a, #1e293b);
+      background: linear-gradient(135deg, #0f172a, #020617);
       color: white;
       display: flex;
       justify-content: center;
@@ -21,27 +21,30 @@
       text-align: center;
       width: 90%;
       max-width: 400px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .profile-img {
       width: 120px;
       height: 120px;
       border-radius: 50%;
-      margin-bottom: 15px;
-      border: 3px solid #22c55e;
-    }
-
-    h1 {
       margin-bottom: 10px;
+      border: 3px solid #22c55e;
+      box-shadow: 0 0 20px #22c55e;
     }
 
+    h1 { margin-bottom: 5px; }
     p {
       font-size: 14px;
-      color: #cbd5f5;
+      color: #94a3b8;
       margin-bottom: 15px;
     }
 
-    /* BARRA DE PESQUISA */
     .search {
       width: 100%;
       padding: 12px;
@@ -50,6 +53,7 @@
       margin-bottom: 15px;
       outline: none;
       font-size: 14px;
+      display: block;
     }
 
     .card {
@@ -58,11 +62,10 @@
       padding: 10px;
       margin: 12px 0;
       transition: 0.3s;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
     }
 
-    .card:hover {
-      transform: scale(1.03);
-    }
+    .card:hover { transform: scale(1.05); }
 
     .product-img {
       width: 100%;
@@ -71,67 +74,72 @@
 
     .link {
       display: block;
-      background: #22c55e;
+      background: linear-gradient(90deg, #22c55e, #4ade80);
       color: white;
       text-decoration: none;
       padding: 12px;
       margin-top: 10px;
       border-radius: 10px;
       font-weight: bold;
+      animation: glow 2s infinite alternate;
     }
 
-    .link:hover {
-      background: #16a34a;
+    @keyframes glow {
+      from { box-shadow: 0 0 5px #22c55e; }
+      to { box-shadow: 0 0 20px #22c55e; }
     }
+
   </style>
 </head>
 <body>
 
   <div class="container">
-    <!-- FOTO PERFIL -->
     <img class="profile-img" src="shopee.jpeg" alt="Minha foto">
 
-    <h1>🔥@achadosshopee78</h1>
-    <p>Encontre o seu produtinho aqui 👇</p>
+    <h1>🔥 @AchadosShopee</h1>
+    <p>Os mais vendidos da internet 👇</p>
 
-    <!-- BARRA DE PESQUISA -->
+    <!-- Barra de busca ativada -->
     <input type="text" class="search" id="searchInput" placeholder="🔎 Buscar produto..." onkeyup="searchProducts()">
 
-    <!-- PRODUTOS -->
     <div id="products">
 
       <div class="card">
         <img class="product-img" src="tripé.jpeg" alt="Produto">
-        <a class="link" href="https://s.shopee.com.br/9pZgy7ueWu" target="_blank">📱 Tripé de Celular</a>
+        <a class="link" href="https://s.shopee.com.br/6pw5TTpflb" target="_blank">📱 Tripé para celular</a>
       </div>
 
       <div class="card">
-        <img class="product-img" src="https://i.imgur.com/produto2.jpg" alt="Produto">
-        <a class="link" href="https://seulink.com/produto2" target="_blank">💡 Luz LED Profissional</a>
+        <img class="product-img" src="fone" alt="Produto">
+        <a class="link" href="https://s.shopee.com.br/4frauhu1VG" target="_blank">🎧 Fone de Ouvido AirPods PRO 3</a>
+      </div>
+
+      <div class="card">
+        <img class="product-img" src="tenes.jpeg" alt="Produto">
+        <a class="link" href="https://s.shopee.com.br/4qB19KjcKU3" target="_blank">👟 Tênis Feminino e masculino academia caminhada</a>
+      </div>
+
+      <div class="card">
+        <img class="product-img" src="intercomunicador.jpeg" alt="Produto">
+        <a class="link"https://s.shopee.com.br/BPBbBljVy" target="_blank">🎧 Fone de Ouvido moto Capacete</a>
       </div>
 
       <div class="card">
         <img class="product-img" src="https://i.imgur.com/produto3.jpg" alt="Produto">
-        <a class="link" href="https://seulink.com/produto3" target="_blank">🎥 Kit Criador de Conteúdo</a>
+        <a class="link" href="https://seulink.com/produto3" target="_blank">🎥 Kit Criador PRO</a>
       </div>
 
     </div>
 
   </div>
 
-  <!-- SCRIPT DE PESQUISA -->
   <script>
     function searchProducts() {
       let input = document.getElementById('searchInput').value.toLowerCase();
       let cards = document.querySelectorAll('.card');
-
       cards.forEach(card => {
         let text = card.innerText.toLowerCase();
-        if (text.includes(input)) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
-        }
+        card.style.display = text.includes(input) ? 'block' : 'none';
       });
     }
   </script>
